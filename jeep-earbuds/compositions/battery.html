@@ -22,7 +22,7 @@
 .call{width:110px;height:110px;border-radius:50%;background:#39E27A;display:flex;align-items:center;justify-content:center;flex:none}.bat{position:relative;width:180px;height:30px;border:3px solid #fff;border-radius:8px;padding:3px}.bat:after{content:'';position:absolute;right:-9px;top:7px;width:5px;height:11px;background:#fff;border-radius:2px}.bf{height:100%;width:100%;border-radius:4px;background:#39E27A;transform-origin:0 50%}
   </style>
   <div id="root" data-composition-id="battery" data-width="1080" data-height="1920">
-    <div id="battery-box" class="clip wrap" data-start="0" data-duration="3.1">
+    <div id="battery-box" class="clip wrap" data-start="0" data-duration="3.57">
       <div id="battery-card" class="card">
 
         <div class="call"><svg viewBox="0 0 24 24" width="56" height="56" fill="#111"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
@@ -42,7 +42,7 @@
     const b={v:0};
     tl.fromTo(b,{v:0},{v:100,duration:1.2,ease:"power2.inOut",onUpdate:()=>{
       document.getElementById("battery-pct").textContent=Math.round(b.v)+"%";}},1.9);
-    tl.to("#battery-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},2.82);
+    tl.to("#battery-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},3.29);
     window.__timelines["battery"] = tl;
   </script>
 </template>

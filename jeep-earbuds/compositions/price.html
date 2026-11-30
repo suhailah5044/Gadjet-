@@ -19,15 +19,15 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-#price-card{left:90px;width:900px;justify-content:center;padding:20px 26px;border-color:rgba(255,210,31,.55)}#price-big{font-size:70px;letter-spacing:-1px}#price-old{font-weight:700;font-size:26px;color:rgba(255,255,255,.55)}
+#price-card{left:90px;width:900px;justify-content:center;padding:20px 26px;border-color:rgba(255,210,31,.55)}#price-big{font-size:70px;letter-spacing:-1px}
   </style>
   <div id="root" data-composition-id="price" data-width="1080" data-height="1920">
-    <div id="price-box" class="clip wrap" data-start="0" data-duration="2.28">
+    <div id="price-box" class="clip wrap" data-start="0" data-duration="1.35">
       <div id="price-card" class="card">
 
         <div class="txt" style="align-items:center;width:100%">
-          <div class="row"><span class="lbl">Harga Dia?</span><s id="price-old">RM110</s><span id="price-off" class="chip" style="background:#FF3B3B;color:#fff">-76%</span></div>
-          <div id="price-big" class="ttl">Under <span style="color:#FFD21F">RM30</span>?!</div>
+          <div class="row"><span class="lbl">Berbaloi Gila</span><span id="price-off" class="chip g">&#9733; 4.8</span></div>
+          <div id="price-big" class="ttl">Wajib <span style="color:#FFD21F">Grab</span>!</div>
           <div id="price-cta" class="sub">&#128722; Tekan beg kuning sekarang!</div>
         </div>
       </div>
@@ -36,9 +36,9 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#price-card",{scale:1.35,opacity:0},{scale:1,opacity:1,duration:.22,ease:"power4.in"},0);tl.fromTo("#price-card",{x:-10},{x:0,duration:.28,ease:"elastic.out(1.4,.3)"},.22);
-    tl.fromTo("#price-off",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.6);
-    tl.fromTo("#price-cta",{opacity:0,y:10},{opacity:1,y:0,duration:.3,ease:"power2.out"},1.0);
-    tl.to("#price-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},2.00);
+    tl.fromTo("#price-off",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.3);
+    tl.fromTo("#price-cta",{opacity:0,y:10},{opacity:1,y:0,duration:.25,ease:"power2.out"},0.45);
+    tl.to("#price-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.07);
     window.__timelines["price"] = tl;
   </script>
 </template>

@@ -22,7 +22,7 @@
 .tw{position:relative;flex:none}.ring{position:absolute;left:44px;top:32px;width:36px;height:36px;border-radius:50%;border:3px solid #FFD21F;opacity:0}
   </style>
   <div id="root" data-composition-id="touch" data-width="1080" data-height="1920">
-    <div id="touch-box" class="clip wrap" data-start="0" data-duration="4.4">
+    <div id="touch-box" class="clip wrap" data-start="0" data-duration="1.38">
       <div id="touch-card" class="card">
 
         <div class="tw">
@@ -32,7 +32,6 @@
         <div class="txt">
           <div class="lbl">Smart Touch</div>
           <div class="ttl" style="font-size:48px">Touch &amp; Control!</div>
-          <div class="row" style="margin-top:4px"><span id="touch-chip" class="chip">MURAH TAPI PADU</span></div>
         </div>
       </div>
     </div>
@@ -41,10 +40,9 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#touch-card",{clipPath:"inset(0% 100% 0% 0% round 30px)",opacity:1},{clipPath:"inset(0% 0% 0% 0% round 30px)",duration:.42,ease:"expo.out"},0);
     
-    tl.fromTo("#touch-r1",{scale:.4,opacity:1},{scale:2.4,opacity:0,duration:.6,ease:"power2.out"},0.5);
-    tl.fromTo("#touch-r2",{scale:.4,opacity:1},{scale:2.4,opacity:0,duration:.6,ease:"power2.out"},0.75);
-    tl.fromTo("#touch-chip",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},2.85);
-    tl.to("#touch-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},4.12);
+    tl.fromTo("#touch-r1",{scale:.4,opacity:1},{scale:2.4,opacity:0,duration:.5,ease:"power2.out"},0.3);
+    tl.fromTo("#touch-r2",{scale:.4,opacity:1},{scale:2.4,opacity:0,duration:.5,ease:"power2.out"},0.5);
+    tl.to("#touch-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.10);
     window.__timelines["touch"] = tl;
   </script>
 </template>
