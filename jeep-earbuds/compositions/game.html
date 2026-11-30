@@ -1,0 +1,49 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
+.wrap{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.card{position:absolute;left:56px;top:196px;display:flex;align-items:center;gap:22px;
+  padding:18px 26px 18px 18px;border-radius:30px;background:rgba(13,14,18,.76);
+  border:1.5px solid rgba(255,255,255,.14);box-shadow:0 16px 44px rgba(0,0,0,.38);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.thumb{width:128px;height:128px;border-radius:20px;object-fit:cover;background:#fff;flex:none}
+.txt{display:flex;flex-direction:column;gap:6px}
+.lbl{font-family:"Space Mono",monospace;font-weight:700;font-size:23px;letter-spacing:2px;color:#FFD21F;text-transform:uppercase}
+.ttl{font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.5px;text-transform:uppercase}
+.sub{font-weight:600;font-size:27px;color:rgba(255,255,255,.82)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  font-weight:800;font-size:23px;letter-spacing:.5px;background:#FFD21F;color:#111}
+.chip.g{background:#39E27A}
+.chip.o{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+.row{display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
+
+
+  </style>
+  <div id="root" data-composition-id="game" data-width="1080" data-height="1920">
+    <div id="game-box" class="clip wrap" data-start="0" data-duration="2.1">
+      <div id="game-card" class="card">
+
+        <img class="thumb" src="assets/img/game.jpg" alt="" />
+        <div class="txt">
+          <div class="row lbl">Game Mode <span class="chip g" style="font-size:19px;padding:2px 10px">ON</span></div>
+          <svg width="400" height="40" viewBox="0 0 400 40" style="overflow:visible">
+            <polyline id="game-red" points="0,13.0 16,29.3 32,8.3 48,34.0 64,11.8 80,30.5 96,7.2 112,27.0 128,10.7 144,31.7 160,6.0 176,28.2 192,9.5 208,32.8 224,13.0 240,29.3 256,8.3 272,34.0 288,11.8 304,30.5 320,7.2 336,27.0 352,10.7 368,31.7 384,6.0 400,28.2" fill="none" stroke="#FF4D4D" stroke-width="3" stroke-linejoin="round"/>
+            <line id="game-flat" x1="0" y1="20" x2="400" y2="20" stroke="#39E27A" stroke-width="4" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"/>
+          </svg>
+          <div class="ttl" style="font-size:46px">TAK DELAY<span style="color:#FFD21F">!</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#game-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    
+    tl.to("#game-red",{opacity:0,duration:.2},0.35);
+    tl.to("#game-flat",{strokeDashoffset:0,duration:.35,ease:"power2.out"},0.35);
+    tl.to("#game-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.82);
+    window.__timelines["game"] = tl;
+  </script>
+</template>

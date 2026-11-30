@@ -1,0 +1,54 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
+.wrap{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.card{position:absolute;left:56px;top:196px;display:flex;align-items:center;gap:22px;
+  padding:18px 26px 18px 18px;border-radius:30px;background:rgba(13,14,18,.76);
+  border:1.5px solid rgba(255,255,255,.14);box-shadow:0 16px 44px rgba(0,0,0,.38);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.thumb{width:128px;height:128px;border-radius:20px;object-fit:cover;background:#fff;flex:none}
+.txt{display:flex;flex-direction:column;gap:6px}
+.lbl{font-family:"Space Mono",monospace;font-weight:700;font-size:23px;letter-spacing:2px;color:#FFD21F;text-transform:uppercase}
+.ttl{font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.5px;text-transform:uppercase}
+.sub{font-weight:600;font-size:27px;color:rgba(255,255,255,.82)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  font-weight:800;font-size:23px;letter-spacing:.5px;background:#FFD21F;color:#111}
+.chip.g{background:#39E27A}
+.chip.o{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+.row{display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
+
+.lines{position:relative;height:36px}.lines>div{position:absolute;left:0;top:0;white-space:nowrap}#intro-count{color:#fff;font-weight:800}
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="intro-box" class="clip wrap" data-start="0" data-duration="4.2">
+      <div id="intro-card" class="card">
+
+        <img id="intro-thumb" class="thumb" src="assets/img/green.jpg" alt="" />
+        <div class="txt">
+          <div class="lbl">Jeep JP EW011 TWS</div>
+          <div id="intro-ttl" class="ttl" style="font-size:56px">LOOK MAHAL!</div>
+          <div class="lines">
+            <div id="intro-row" class="row sub"><span style="color:#FFD21F">&#9733; 4.8</span>
+              <span style="opacity:.4">|</span><b id="intro-count">0K+</b> terjual</div>
+            <div id="intro-sub" class="sub alt">Stylish Earbuds, Everyday Essential!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-card",{scale:.94,opacity:1},{scale:1,opacity:1,duration:.35,ease:"back.out(2)"},0);
+    
+    tl.fromTo("#intro-thumb",{scale:.6,rotation:-8},{scale:1,rotation:0,duration:.45,ease:"back.out(2.4)"},0.05);
+    const c={v:0};
+    tl.fromTo(c,{v:0},{v:471,duration:1.5,ease:"power3.out",onUpdate:()=>{
+      document.getElementById("intro-count").textContent=Math.round(c.v)+"K+";}},0.35);
+    tl.fromTo("#intro-sub",{opacity:0,y:14},{opacity:1,y:0,duration:.3,ease:"power2.out"},2.45);
+    tl.to("#intro-row",{opacity:0,y:-14,duration:.25,ease:"power2.in"},2.4);
+    tl.to("#intro-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},3.92);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

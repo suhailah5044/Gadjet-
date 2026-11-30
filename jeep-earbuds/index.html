@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Montserrat", sans-serif; }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 12%; }
+      #cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 5; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.93" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="a-roll" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="0" data-duration="33.65" data-media-start="0" data-track-index="0"></video>
+        <video id="a-roll-end" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="33.65" data-duration="2.28" data-media-start="34.65" data-track-index="0"></video>
+      </div>
+      <div id="flash" class="clip" data-start="33.62" data-duration="0.4" data-track-index="1"></div>
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0.0" data-duration="4.2" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="compact" data-composition-id="compact" data-composition-src="compositions/compact.html" data-start="4.2" data-duration="2.45" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="sound" data-composition-id="sound" data-composition-src="compositions/sound.html" data-start="6.65" data-duration="2.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="daily" data-composition-id="daily" data-composition-src="compositions/daily.html" data-start="9.25" data-duration="4.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="pairing" data-composition-id="pairing" data-composition-src="compositions/pairing.html" data-start="13.65" data-duration="3.25" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="bass" data-composition-id="bass" data-composition-src="compositions/bass.html" data-start="16.9" data-duration="2.95" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="game" data-composition-id="game" data-composition-src="compositions/game.html" data-start="19.85" data-duration="2.1" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="touch" data-composition-id="touch" data-composition-src="compositions/touch.html" data-start="21.95" data-duration="4.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="battery" data-composition-id="battery" data-composition-src="compositions/battery.html" data-start="26.35" data-duration="3.1" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="colours" data-composition-id="colours" data-composition-src="compositions/colours.html" data-start="29.45" data-duration="4.2" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="price" data-composition-id="price" data-composition-src="compositions/price.html" data-start="33.65" data-duration="2.28" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="35.93" data-track-index="3" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="z-index:20"></div>
+      <audio id="sfx00" class="clip" src="assets/sfx/whoosh2.wav" data-start="0.02" data-duration="0.4" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx01" class="clip" src="assets/sfx/pop1.wav" data-start="0.3" data-duration="0.09" data-volume="0.22" data-track-index="7"></audio>
+      <audio id="sfx02" class="clip" src="assets/sfx/whoosh1.wav" data-start="4.18" data-duration="0.55" data-volume="0.32" data-track-index="6"></audio>
+      <audio id="sfx03" class="clip" src="assets/sfx/whoosh2.wav" data-start="6.63" data-duration="0.4" data-volume="0.28" data-track-index="6"></audio>
+      <audio id="sfx04" class="clip" src="assets/sfx/whoosh1.wav" data-start="9.23" data-duration="0.55" data-volume="0.32" data-track-index="6"></audio>
+      <audio id="sfx05" class="clip" src="assets/sfx/pop1.wav" data-start="10.6" data-duration="0.09" data-volume="0.2" data-track-index="6"></audio>
+      <audio id="sfx06" class="clip" src="assets/sfx/pop2.wav" data-start="11.6" data-duration="0.11" data-volume="0.2" data-track-index="6"></audio>
+      <audio id="sfx07" class="clip" src="assets/sfx/pop1.wav" data-start="12.8" data-duration="0.09" data-volume="0.2" data-track-index="6"></audio>
+      <audio id="sfx08" class="clip" src="assets/sfx/whoosh2.wav" data-start="13.63" data-duration="0.4" data-volume="0.28" data-track-index="6"></audio>
+      <audio id="sfx09" class="clip" src="assets/sfx/pop2.wav" data-start="14.58" data-duration="0.11" data-volume="0.22" data-track-index="6"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/whoosh1.wav" data-start="16.88" data-duration="0.55" data-volume="0.32" data-track-index="6"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/pop1.wav" data-start="19.12" data-duration="0.09" data-volume="0.22" data-track-index="6"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/whoosh2.wav" data-start="19.83" data-duration="0.4" data-volume="0.28" data-track-index="6"></audio>
+      <audio id="sfx13" class="clip" src="assets/sfx/whoosh1.wav" data-start="21.93" data-duration="0.55" data-volume="0.32" data-track-index="6"></audio>
+      <audio id="sfx14" class="clip" src="assets/sfx/tick.wav" data-start="22.47" data-duration="0.03" data-volume="0.18" data-track-index="7"></audio>
+      <audio id="sfx15" class="clip" src="assets/sfx/pop2.wav" data-start="24.82" data-duration="0.11" data-volume="0.22" data-track-index="6"></audio>
+      <audio id="sfx16" class="clip" src="assets/sfx/whoosh2.wav" data-start="26.33" data-duration="0.4" data-volume="0.28" data-track-index="6"></audio>
+      <audio id="sfx17" class="clip" src="assets/sfx/whoosh1.wav" data-start="29.43" data-duration="0.55" data-volume="0.32" data-track-index="6"></audio>
+      <audio id="sfx18" class="clip" src="assets/sfx/pop1.wav" data-start="29.92" data-duration="0.09" data-volume="0.2" data-track-index="7"></audio>
+      <audio id="sfx19" class="clip" src="assets/sfx/riser.wav" data-start="32.62" data-duration="1.0" data-volume="0.26" data-track-index="6"></audio>
+      <audio id="sfx20" class="clip" src="assets/sfx/impact.wav" data-start="33.66" data-duration="0.6" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="sfx21" class="clip" src="assets/sfx/pop2.wav" data-start="34.27" data-duration="0.11" data-volume="0.22" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // jump-cut punch-ins on the beats she stresses (scale about the top, so the face moves down, away from the cards)
+      const P = [[0,1],[4.2,1.1],[6.65,1],[9.25,1.07],[12.2,1],[16.9,1.12],[19.85,1.04],[21.95,1.08],[24.8,1],
+                 [26.35,1.1],[29.45,1],[33.65,1.1]];
+      P.forEach(([t, s]) => tl.set("#cam", { scale: s }, t));
+      tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.16, duration: 2.23, ease: "none" }, 33.65);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .3, ease: "power2.out" }, 33.62);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

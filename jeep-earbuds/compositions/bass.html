@@ -1,0 +1,46 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
+.wrap{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.card{position:absolute;left:56px;top:196px;display:flex;align-items:center;gap:22px;
+  padding:18px 26px 18px 18px;border-radius:30px;background:rgba(13,14,18,.76);
+  border:1.5px solid rgba(255,255,255,.14);box-shadow:0 16px 44px rgba(0,0,0,.38);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.thumb{width:128px;height:128px;border-radius:20px;object-fit:cover;background:#fff;flex:none}
+.txt{display:flex;flex-direction:column;gap:6px}
+.lbl{font-family:"Space Mono",monospace;font-weight:700;font-size:23px;letter-spacing:2px;color:#FFD21F;text-transform:uppercase}
+.ttl{font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.5px;text-transform:uppercase}
+.sub{font-weight:600;font-size:27px;color:rgba(255,255,255,.82)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  font-weight:800;font-size:23px;letter-spacing:.5px;background:#FFD21F;color:#111}
+.chip.g{background:#39E27A}
+.chip.o{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+.row{display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
+
+.meter{display:flex;align-items:center;gap:14px;font-weight:800;font-size:24px}.meter span{width:96px}.meter b{font-size:18px;color:#FFD21F;width:130px;white-space:nowrap}.track{flex:1;height:16px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.fill{height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#FF8A1F,#FFD21F);transform-origin:0 50%}#bass-m2{background:linear-gradient(90deg,#1FBF5C,#39E27A)}
+  </style>
+  <div id="root" data-composition-id="bass" data-width="1080" data-height="1920">
+    <div id="bass-box" class="clip wrap" data-start="0" data-duration="2.95">
+      <div id="bass-card" class="card">
+
+        <div class="txt" style="width:600px">
+          <div class="lbl">Sound Check</div>
+          <div class="meter"><span>BASS</span><div class="track"><div id="bass-m1" class="fill"></div></div><b>MAX</b></div>
+          <div class="meter"><span>VOCAL</span><div class="track"><div id="bass-m2" class="fill"></div></div><b id="bass-ok" class="chip g" style="font-size:20px;padding:3px 10px">JELAS &#10003;</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bass-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    
+    tl.fromTo("#bass-m1",{scaleX:0},{scaleX:.94,duration:.9,ease:"power3.out"},0.25);
+    tl.fromTo("#bass-m2",{scaleX:0},{scaleX:.9,duration:.9,ease:"power3.out"},1.1);
+    tl.fromTo("#bass-ok",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},2.2);
+    tl.to("#bass-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},2.67);
+    window.__timelines["bass"] = tl;
+  </script>
+</template>
