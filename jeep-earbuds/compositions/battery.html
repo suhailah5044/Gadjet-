@@ -27,9 +27,9 @@
 
         <div class="call"><svg viewBox="0 0 24 24" width="56" height="56" fill="#111"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
         <div class="txt">
-          <div class="row lbl" style="color:#39E27A">Call Jelas &#10003;</div>
-          <div class="ttl" style="font-size:42px">Bateri Tahan Lama</div>
-          <div class="row"><div class="bat"><div id="battery-fill" class="bf"></div></div><b id="battery-pct" style="font-size:22px">0%</b></div>
+          <div class="row lbl" style="color:#39E27A">Call Jelas*</div>
+          <div class="ttl" style="font-size:42px">Bateri Tahan Lama*</div>
+          <div class="row"><div class="bat"><div id="battery-fill" class="bf"></div></div><span class="sub" style="font-size:22px">*bergantung pada penggunaan</span></div>
         </div>
       </div>
     </div>
@@ -39,9 +39,7 @@
     tl.fromTo("#battery-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
     
     tl.fromTo("#battery-fill",{scaleX:0},{scaleX:1,duration:1.2,ease:"power2.inOut"},1.9);
-    const b={v:0};
-    tl.fromTo(b,{v:0},{v:100,duration:1.2,ease:"power2.inOut",onUpdate:()=>{
-      document.getElementById("battery-pct").textContent=Math.round(b.v)+"%";}},1.9);
+
     tl.to("#battery-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},3.29);
     window.__timelines["battery"] = tl;
   </script>
