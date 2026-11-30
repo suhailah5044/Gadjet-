@@ -22,7 +22,7 @@
 #compact-card{padding-left:28px}
   </style>
   <div id="root" data-composition-id="compact" data-width="1080" data-height="1920">
-    <div id="compact-box" class="clip wrap" data-start="0" data-duration="2.45">
+    <div id="compact-box" class="clip wrap" data-start="0" data-duration="2.0">
       <div id="compact-card" class="card">
 
         <div class="txt">
@@ -36,8 +36,8 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#compact-card",{clipPath:"inset(0% 100% 0% 0% round 30px)",opacity:1},{clipPath:"inset(0% 0% 0% 0% round 30px)",duration:.42,ease:"expo.out"},0);
-    tl.fromTo("#compact-chip",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.45);
-    tl.to("#compact-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},2.17);
+    tl.fromTo("#compact-chip",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.4);
+    tl.to("#compact-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.72);
     window.__timelines["compact"] = tl;
   </script>
 </template>
