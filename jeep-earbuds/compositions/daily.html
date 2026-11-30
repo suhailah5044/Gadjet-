@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-.ico{width:118px;height:118px;border-radius:24px;background:#FFD21F;display:flex;align-items:center;justify-content:center;flex:none}
+#daily-card{left:56px;top:196px}.ico{width:118px;height:118px;border-radius:24px;background:#FFD21F;display:flex;align-items:center;justify-content:center;flex:none}
   </style>
   <div id="root" data-composition-id="daily" data-width="1080" data-height="1920">
     <div id="daily-box" class="clip wrap" data-start="0" data-duration="4.4">
@@ -39,9 +39,9 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#daily-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    tl.fromTo("#daily-card",{x:-44,opacity:0,scale:.96},{x:0,y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
     tl.fromTo("#daily-c1",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},1.33);tl.fromTo("#daily-c2",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},2.33);tl.fromTo("#daily-c3",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},3.53);
-    tl.to("#daily-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},4.12);
+    tl.to("#daily-card",{x:-44,opacity:0,duration:.24,ease:"power2.in"},4.12);
     window.__timelines["daily"] = tl;
   </script>
 </template>

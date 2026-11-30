@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-.tw{position:relative;flex:none}.ring{position:absolute;left:44px;top:32px;width:36px;height:36px;border-radius:50%;border:3px solid #FFD21F;opacity:0}
+#touch-card{left:0;right:0;margin:0 auto;width:fit-content;top:196px}.tw{position:relative;flex:none}.ring{position:absolute;left:44px;top:32px;width:36px;height:36px;border-radius:50%;border:3px solid #FFD21F;opacity:0}
   </style>
   <div id="root" data-composition-id="touch" data-width="1080" data-height="1920">
     <div id="touch-box" class="clip wrap" data-start="0" data-duration="1.38">
@@ -42,7 +42,7 @@
     
     tl.fromTo("#touch-r1",{scale:.4,opacity:1},{scale:2.4,opacity:0,duration:.5,ease:"power2.out"},0.3);
     tl.fromTo("#touch-r2",{scale:.4,opacity:1},{scale:2.4,opacity:0,duration:.5,ease:"power2.out"},0.5);
-    tl.to("#touch-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.10);
+    tl.to("#touch-card",{y:-34,opacity:0,duration:.24,ease:"power2.in"},1.10);
     window.__timelines["touch"] = tl;
   </script>
 </template>

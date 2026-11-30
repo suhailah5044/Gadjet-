@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-.stat{position:relative;height:28px}.stat>div{position:absolute;left:0;top:0;white-space:nowrap}
+#pairing-card{left:44px;top:330px;flex-direction:column;align-items:flex-start;width:340px;padding:22px}.stat{position:relative;height:28px}.stat>div{position:absolute;left:0;top:0;white-space:nowrap}
   </style>
   <div id="root" data-composition-id="pairing" data-width="1080" data-height="1920">
     <div id="pairing-box" class="clip wrap" data-start="0" data-duration="3.25">
@@ -31,19 +31,19 @@
             <div id="pairing-s1" class="row lbl" style="color:#fff"><span class="dot" style="background:#FFD21F;box-shadow:0 0 12px #FFD21F"></span>Connecting...</div>
             <div id="pairing-s2" class="row lbl" style="color:#39E27A"><span class="dot"></span>Connected &#10003;</div>
           </div>
-          <div class="ttl" style="font-size:44px">Easy Pairing,<br/>No Hassle!</div>
+          <div class="ttl" style="font-size:38px">Easy Pairing,<br/>No Hassle!</div>
         </div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#pairing-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    tl.fromTo("#pairing-card",{x:-56,opacity:0,scale:.96},{x:0,y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
     
     tl.fromTo("#pairing-s1 .dot",{opacity:1},{opacity:.2,duration:.18,repeat:3,yoyo:true},0.2);
     tl.to("#pairing-s1",{opacity:0,duration:.12},0.9);
     tl.fromTo("#pairing-s2",{opacity:0,x:-10},{opacity:1,x:0,duration:.25,ease:"power2.out"},0.92);
-    tl.to("#pairing-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},2.97);
+    tl.to("#pairing-card",{x:-56,opacity:0,duration:.24,ease:"power2.in"},2.97);
     window.__timelines["pairing"] = tl;
   </script>
 </template>

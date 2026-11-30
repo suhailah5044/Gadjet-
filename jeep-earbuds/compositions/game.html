@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-
+#game-card{left:auto;right:56px;top:196px}
   </style>
   <div id="root" data-composition-id="game" data-width="1080" data-height="1920">
     <div id="game-box" class="clip wrap" data-start="0" data-duration="2.1">
@@ -39,11 +39,11 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#game-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    tl.fromTo("#game-card",{x:44,opacity:0,scale:.96},{x:0,y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
     
     tl.to("#game-red",{opacity:0,duration:.2},0.35);
     tl.to("#game-flat",{strokeDashoffset:0,duration:.35,ease:"power2.out"},0.35);
-    tl.to("#game-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.82);
+    tl.to("#game-card",{x:44,opacity:0,duration:.24,ease:"power2.in"},1.82);
     window.__timelines["game"] = tl;
   </script>
 </template>

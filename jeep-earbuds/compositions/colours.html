@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-.sw{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:24px}.sw i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+#colours-card{left:auto;right:56px;top:196px}.sw{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:24px}.sw i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
   </style>
   <div id="root" data-composition-id="colours" data-width="1080" data-height="1920">
     <div id="colours-box" class="clip wrap" data-start="0" data-duration="1.37">
@@ -40,9 +40,9 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#colours-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    tl.fromTo("#colours-card",{x:44,opacity:0,scale:.96},{x:0,y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
     tl.fromTo("#colours-d1",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.3);tl.fromTo("#colours-d2",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.42);tl.fromTo("#colours-d3",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.54);
-    tl.to("#colours-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.09);
+    tl.to("#colours-card",{x:44,opacity:0,duration:.24,ease:"power2.in"},1.09);
     window.__timelines["colours"] = tl;
   </script>
 </template>

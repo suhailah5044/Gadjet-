@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-.lines{position:relative;height:36px}.lines>div{position:absolute;left:0;top:0;white-space:nowrap}#intro-count{color:#FFD21F}
+#intro-card{left:56px;top:196px}.lines{position:relative;height:36px}.lines>div{position:absolute;left:0;top:0;white-space:nowrap}#intro-count{color:#FFD21F}
   </style>
   <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
     <div id="intro-box" class="clip wrap" data-start="0" data-duration="2.58">
@@ -40,7 +40,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#intro-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    tl.fromTo("#intro-card",{x:-44,opacity:0,scale:.96},{x:0,y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
     
     tl.fromTo("#intro-thumb",{scale:.6,rotation:-8},{scale:1,rotation:0,duration:.45,ease:"back.out(2.4)"},0.05);
     const c={v:0};
@@ -48,7 +48,7 @@
       document.getElementById("intro-count").textContent=Math.round(c.v)+"K+";}},0.15);
     tl.fromTo("#intro-sub",{opacity:0,y:14},{opacity:1,y:0,duration:.3,ease:"power2.out"},1.3);
     tl.to("#intro-row",{opacity:0,y:-14,duration:.25,ease:"power2.in"},1.25);
-    tl.to("#intro-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},2.30);
+    tl.to("#intro-card",{x:-44,opacity:0,duration:.24,ease:"power2.in"},2.30);
     window.__timelines["intro"] = tl;
   </script>
 </template>

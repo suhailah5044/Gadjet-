@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-#compact-card{padding-left:28px}
+#compact-card{left:44px;top:330px;flex-direction:column;align-items:flex-start;width:340px;padding:22px}
   </style>
   <div id="root" data-composition-id="compact" data-width="1080" data-height="1920">
     <div id="compact-box" class="clip wrap" data-start="0" data-duration="2.0">
@@ -27,7 +27,7 @@
 
         <div class="txt">
           <div class="lbl">Compact &amp; Stylish</div>
-          <div class="ttl" style="font-size:40px">Small Size, Premium Vibes!</div>
+          <div class="ttl" style="font-size:36px">Small Size,<br/>Premium Vibes!</div>
         </div>
         <div id="compact-chip" class="chip g">&#10003; MUAT POKET</div>
       </div>
@@ -37,7 +37,7 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#compact-card",{clipPath:"inset(0% 100% 0% 0% round 30px)",opacity:1},{clipPath:"inset(0% 0% 0% 0% round 30px)",duration:.42,ease:"expo.out"},0);
     tl.fromTo("#compact-chip",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},0.4);
-    tl.to("#compact-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.72);
+    tl.to("#compact-card",{x:-56,opacity:0,duration:.24,ease:"power2.in"},1.72);
     window.__timelines["compact"] = tl;
   </script>
 </template>

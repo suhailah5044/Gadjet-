@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-.meter{display:flex;align-items:center;gap:14px;font-weight:800;font-size:24px}.meter span{width:96px}.meter b{font-size:18px;color:#FFD21F;width:130px;white-space:nowrap}.track{flex:1;height:16px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.fill{height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#FF8A1F,#FFD21F);transform-origin:0 50%}#bass-m2{background:linear-gradient(90deg,#1FBF5C,#39E27A)}
+#bass-card{left:0;right:0;margin:0 auto;width:fit-content;top:196px}.meter{display:flex;align-items:center;gap:14px;font-weight:800;font-size:24px}.meter span{width:96px}.meter b{font-size:18px;color:#FFD21F;width:130px;white-space:nowrap}.track{flex:1;height:16px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.fill{height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#FF8A1F,#FFD21F);transform-origin:0 50%}#bass-m2{background:linear-gradient(90deg,#1FBF5C,#39E27A)}
   </style>
   <div id="root" data-composition-id="bass" data-width="1080" data-height="1920">
     <div id="bass-box" class="clip wrap" data-start="0" data-duration="2.95">
@@ -35,12 +35,12 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#bass-card",{y:-34,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
+    tl.fromTo("#bass-card",{y:-34,opacity:0,scale:.96},{x:0,y:0,opacity:1,scale:1,duration:.38,ease:"power3.out"},0);
     
     tl.fromTo("#bass-m1",{scaleX:0},{scaleX:.94,duration:.9,ease:"power3.out"},0.25);
     tl.fromTo("#bass-m2",{scaleX:0},{scaleX:.9,duration:.9,ease:"power3.out"},1.1);
     tl.fromTo("#bass-ok",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.6)"},2.2);
-    tl.to("#bass-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},2.67);
+    tl.to("#bass-card",{y:-34,opacity:0,duration:.24,ease:"power2.in"},2.67);
     window.__timelines["bass"] = tl;
   </script>
 </template>

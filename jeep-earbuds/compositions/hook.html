@@ -19,7 +19,7 @@
 .row{display:flex;align-items:center;gap:10px}
 .dot{width:12px;height:12px;border-radius:50%;background:#39E27A;box-shadow:0 0 12px #39E27A}
 
-#hook-card{left:80px;width:920px;justify-content:center;padding:20px 26px;border-color:rgba(255,210,31,.6)}#hook-l2{font-size:64px;letter-spacing:-1px}
+#hook-card{left:0;right:0;margin:0 auto;width:fit-content;top:196px}#hook-card{left:80px;width:920px;justify-content:center;padding:20px 26px;border-color:rgba(255,210,31,.6)}#hook-l2{font-size:64px;letter-spacing:-1px}
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-box" class="clip wrap" data-start="0" data-duration="1.74">
@@ -38,7 +38,7 @@
     
     tl.fromTo("#hook-l2",{scale:1},{scale:1.12,duration:.1,yoyo:true,repeat:1,ease:"power2.out"},0.42);
     tl.fromTo("#hook-card",{x:-12},{x:0,duration:.3,ease:"elastic.out(1.4,.3)"},0.44);
-    tl.to("#hook-card",{y:-24,opacity:0,duration:.24,ease:"power2.in"},1.46);
+    tl.to("#hook-card",{y:-34,opacity:0,duration:.24,ease:"power2.in"},1.46);
     window.__timelines["hook"] = tl;
   </script>
 </template>
