@@ -4,3 +4,7 @@ jeep-earbuds/boards/storyboard.png
 node_modules/
 jeep-earbuds/renders/work-*/
 jeep-earbuds/renders/.*hf-transaction*/
+goojodoq-keyboard/assets/footage.mp4
+goojodoq-keyboard/renders/work-*/
+goojodoq-keyboard/renders/.*hf-transaction*/
+goojodoq-keyboard/.hyperframes/
