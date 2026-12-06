@@ -20,6 +20,8 @@ CLIPS = [
     (33.8, 2.2, "50% 40%", "whip"),
     (36.2, 2.5, "50% 35%", "flash"),
 ]
+# footage volume per clip: real typing + unboxing sounds pushed up, rest stays soft
+VOL = {13.45: 1.0, 15.3: 1.0, 18.0: 1.0, 20.0: 1.0, 22.6: 0.9, 2.4: 1.0, 6.9: 0.9, 36.2: 0.6}
 starts = []
 t = 0.0
 for c in CLIPS:
@@ -76,6 +78,7 @@ for i, c in enumerate(CLIPS):
         SFX.append(("thump.wav", s + 0.02, 0.9, 0.42, 7))
     elif tr == "flash":
         SFX.append(("shimmer.wav", s - 0.05, 0.45, 0.30))
+SFX.append(("unbox_rustle.wav", starts[5] + 0.05, 1.45, 0.5, 8))   # silent foam pull-out gets box/paper rustle
 for f, cap, s, *_ in IMGS:
     SFX.append(("pop.wav", s, 0.45, 0.30, 7))
 
@@ -155,7 +158,7 @@ html.append(f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
       <div id="cam">''')
 for i, (src, dur, org, tr) in enumerate(CLIPS):
-    html.append(f'''        <video id="v{i:02d}" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.55"
+    html.append(f'''        <video id="v{i:02d}" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="{VOL.get(src, 0.55)}"
           data-start="{starts[i]}" data-duration="{dur}" data-media-start="{src}" data-track-index="0"></video>''')
 html.append('      </div>\n      <div id="flash"></div>')
 
