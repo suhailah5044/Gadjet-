@@ -26,13 +26,18 @@ def project(name):
 
 TYPING = {13.45: 1.0, 15.3: 1.0, 18.0: 1.0, 20.0: 1.0, 22.6: 0.9}
 
-# ---------- 1. "3 sebab" (~12s) ----------
-C = [(13.45, 2.3, "55% 45%", "hook"),   # typing close-up
-     (11.35, 0.8, "35% 30%", "slam"),
-     (18.0, 2.0, "50% 35%", "whip"),    # wide typing
-     (22.6, 2.4, "50% 40%", "whip"),    # numpad
-     (33.8, 2.2, "50% 40%", "whip"),    # keyboard tilted, mouse in hand
-     (36.2, 2.5, "50% 35%", "flash")]   # box
+SLAM_RAMP = {"ramp": [(0, 1.7), (0.28, 0.45), (0.6, 0.45), (0.8, 1.2)]}   # whip in, slow-mo hang, out
+
+# Every cut-down opens on a different shot than the main edit (main opens on the typing close-up at 13.45)
+# and gets its own framing + grade, so the five posts don't read as the same video.
+
+# ---------- 1. "3 sebab" (~12s) - opens on the box, clean-studio grade, framed tighter ----------
+C = [(0.3, 2.3, "50% 30%", "hook"),      # holding the box
+     (11.35, 0.8, "35% 30%", "slam", SLAM_RAMP),
+     (18.0, 2.0, "50% 35%", "whip"),     # wide typing
+     (22.6, 2.4, "50% 40%", "whip"),     # numpad
+     (33.8, 2.2, "50% 40%", "whip"),     # keyboard tilted, mouse in hand
+     (30.0, 2.6, "45% 40%", "flash")]    # mouse + keyboard upright
 S, T = starts_of(C)
 build(project("3sebab"), C, [
     ("h", "3 sebab aku suka *keyboard ni*", 0.0, S[1] - 0.05, dict(TOP_R, left=168, width=720)),
@@ -41,25 +46,26 @@ build(project("3sebab"), C, [
     ("u", "*3.* No cable, no problem!", S[4] + 0.1, S[5] - 0.05, TOP_L),
     ("c", "Keyboard comel, function *padu!*", S[5] + 0.1, T, TOP_L),
 ], imgs=[("typing.jpg", "Soft &amp; <i>senyap</i>", S[2] + 0.3, IMG_R, 430)],
-    vol={**TYPING, 36.2: 0.6})
+    vol={**TYPING, 0.3: 0.6}, zoom=(1.1, "55% 45%"), grade={"preset": "clean-studio", "intensity": 0.8})
 
-# ---------- 2. ASMR typing (~12s): hard cuts, real sound, almost no SFX ----------
-C = [(13.45, 2.3, "55% 45%", "cut"),
+# ---------- 2. ASMR typing (~12s) - opens on the numpad, warm grade, closer on the hands ----------
+C = [(22.6, 2.3, "50% 40%", "cut"),      # numpad typing
      (15.3, 2.6, "50% 40%", "cut"),
      (18.0, 2.0, "50% 35%", "cut"),
      (20.0, 1.8, "45% 30%", "cut"),
-     (22.6, 3.2, "50% 40%", "cut")]
+     (13.45, 3.0, "55% 45%", "cut")]     # typing close-up last
 S, T = starts_of(C)
 build(project("asmr"), C, [
     ("h", "Dengar ni… *senyap gila*", 0.0, S[1] - 0.05, TOP_R),
     ("u", "Bunyi keys tak bising.", S[2] + 0.05, S[3] - 0.05, TOP_R),
     ("c", "Typing mood *terus ON!*", S[4] + 0.3, T, TOP_R),
 ], vol={13.45: 1.0, 15.3: 1.0, 18.0: 1.0, 20.0: 1.0, 22.6: 1.0}, quiet=True,
-    extra_sfx=[("pop.wav", 0.45, 0.45, 0.22)])
+    extra_sfx=[("pop.wav", 0.45, 0.45, 0.22)],
+    zoom=(1.16, "60% 62%"), grade={"preset": "warm-daylight", "intensity": 0.8})
 
-# ---------- 3. Mouse focus (~10s) ----------
-C = [(28.45, 1.45, "50% 30%", "hook"),  # mouse close-up, already lifted
-     (30.0, 3.7, "45% 40%", "settle"),  # mouse + keyboard
+# ---------- 3. Mouse focus (~9s) - mouse reveal in slow-mo, gentle pop grade ----------
+C = [(28.45, 1.45, "50% 30%", "hook", {"rate": 0.75}),   # mouse close-up, slowed
+     (30.0, 3.7, "45% 40%", "settle"),
      (33.8, 2.2, "50% 40%", "whip"),
      (36.2, 2.5, "50% 35%", "flash")]
 S, T = starts_of(C)
@@ -70,17 +76,17 @@ build(project("mouse"), C, [
     ("u", "Silent click, tak ganggu orang.", S[2] + 0.1, S[3] - 0.05, TOP_L),
     ("c", "Pretty setup, *practical function!*", S[3] + 0.1, T, TOP_L),
 ], imgs=[("mouse.jpg", "3 DPI, <i>silent</i>", S[1] + 0.2, IMG_R, 296)],
-    vol={36.2: 0.6})
+    vol={36.2: 0.6}, zoom=(1.06, "50% 40%"), grade={"preset": "food-pop", "intensity": 0.45})
 
-# ---------- 4. Teaser (~7s) ----------
-C = [(13.45, 2.0, "55% 45%", "hook"),
-     (11.35, 0.8, "35% 30%", "slam"),
-     (20.0, 1.6, "45% 30%", "punch"),   # face close-up, smile
+# ---------- 4. Teaser (~7s) - opens on the wide typing shot, slow-mo slam, framed tight ----------
+C = [(18.0, 2.0, "50% 35%", "hook"),     # wide typing
+     (11.35, 0.8, "35% 30%", "slam", SLAM_RAMP),
+     (20.0, 1.6, "45% 30%", "punch"),    # face close-up, smile
      (36.2, 2.5, "50% 35%", "flash")]
 S, T = starts_of(C)
 build(project("teaser"), C, [
     ("h", "Keyboard comel, function *padu!*", 0.0, S[1] - 0.05, TOP_R),
     ("c", "Office setup *upgrade!*", S[3] + 0.1, T, TOP_L),
-], vol={**TYPING, 36.2: 0.6})
+], vol={**TYPING, 36.2: 0.6}, zoom=(1.12, "50% 50%"), grade={"preset": "warm-daylight", "intensity": 0.5})
 
 print("built")

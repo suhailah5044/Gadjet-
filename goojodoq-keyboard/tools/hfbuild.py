@@ -1,3 +1,4 @@
+import json
 """Shared builder for the Goojodoq keyboard cut-downs (same look as the main edit).
 
 A variant is: CLIPS (src_in, dur, transform-origin, transition), TEXT (kind, text, start, end, zone),
@@ -82,7 +83,9 @@ def auto_sfx(clips, starts, imgs, quiet=False):
     return sfx
 
 
-def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_vol=0.55):
+def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_vol=0.55, zoom=None, grade=None):
+    """zoom=(scale, origin) reframes every shot; grade=data-color-grading payload; a clip may carry a 5th
+    item: {"rate": 0.8} or {"ramp": [(t, v), ...]} (speed ramp, clip seconds)."""
     vol = vol or {}
     starts, total = starts_of(clips)
     sfx = auto_sfx(clips, starts, imgs, quiet) + list(extra_sfx)
@@ -99,9 +102,22 @@ def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_v
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="1080" data-height="1920">
       <div id="cam">''']
-    for i, (src, dur, org, tr) in enumerate(clips):
+    if zoom:
+        h.append(f'        <div id="frame" style="position:absolute;inset:0;transform:scale({zoom[0]});transform-origin:{zoom[1]}">')
+    gattr = f" data-color-grading='{json.dumps(grade)}'" if grade else ""
+    for i, c in enumerate(clips):
+        src, dur, org, tr = c[:4]
+        opt = c[4] if len(c) > 4 else {}
+        extra = ""
+        if "rate" in opt:
+            extra += f' data-playback-rate="{opt["rate"]}"'
+        if "ramp" in opt:
+            lane = {"version": 1, "lanes": [{"target": "rate", "points": [{"t": t, "v": v} for t, v in opt["ramp"]]}]}
+            extra += f" data-automation='{json.dumps(lane)}'"
         h.append(f'''        <video id="v{i:02d}" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="{vol.get(src, base_vol)}"
-          data-start="{starts[i]}" data-duration="{dur}" data-media-start="{src}" data-track-index="0"></video>''')
+          data-start="{starts[i]}" data-duration="{dur}" data-media-start="{src}" data-track-index="0"{extra}{gattr}></video>''')
+    if zoom:
+        h.append('        </div>')
     h.append('      </div>\n      <div id="flash"></div>')
     for k, (kind, txt, s, e, z) in enumerate(text):
         dot = '<span class="dot"></span>' if kind == "u" else ""
@@ -114,7 +130,8 @@ def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_v
         h.append(f'''      <audio id="sfx{k:02d}" class="clip" src="assets/sfx/{f}" data-start="{round(max(0, s), 2)}" data-duration="{d}" data-volume="{v}" data-track-index="{trk[0] if trk else 6}"></audio>''')
 
     js = ["const tl = gsap.timeline({ paused: true });", 'tl.set("#flash", { opacity: 0 }, 0);']
-    for i, (src, dur, org, tr) in enumerate(clips):
+    for i, c in enumerate(clips):
+        src, dur, org, tr = c[:4]
         s = starts[i]
         js.append(f'tl.set("#cam", {{ transformOrigin: "{org}", x: 0, y: 0, filter: "blur(0px)" }}, {s});')
         if tr in (None, "cut"):

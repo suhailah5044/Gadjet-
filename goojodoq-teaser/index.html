@@ -41,14 +41,16 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="6.9" data-width="1080" data-height="1920">
       <div id="cam">
+        <div id="frame" style="position:absolute;inset:0;transform:scale(1.12);transform-origin:50% 50%">
         <video id="v00" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="1.0"
-          data-start="0.0" data-duration="2.0" data-media-start="13.45" data-track-index="0"></video>
+          data-start="0.0" data-duration="2.0" data-media-start="18.0" data-track-index="0" data-color-grading='{"preset": "warm-daylight", "intensity": 0.5}'></video>
         <video id="v01" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.55"
-          data-start="2.0" data-duration="0.8" data-media-start="11.35" data-track-index="0"></video>
+          data-start="2.0" data-duration="0.8" data-media-start="11.35" data-track-index="0" data-automation='{"version": 1, "lanes": [{"target": "rate", "points": [{"t": 0, "v": 1.7}, {"t": 0.28, "v": 0.45}, {"t": 0.6, "v": 0.45}, {"t": 0.8, "v": 1.2}]}]}' data-color-grading='{"preset": "warm-daylight", "intensity": 0.5}'></video>
         <video id="v02" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="1.0"
-          data-start="2.8" data-duration="1.6" data-media-start="20.0" data-track-index="0"></video>
+          data-start="2.8" data-duration="1.6" data-media-start="20.0" data-track-index="0" data-color-grading='{"preset": "warm-daylight", "intensity": 0.5}'></video>
         <video id="v03" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.6"
-          data-start="4.4" data-duration="2.5" data-media-start="36.2" data-track-index="0"></video>
+          data-start="4.4" data-duration="2.5" data-media-start="36.2" data-track-index="0" data-color-grading='{"preset": "warm-daylight", "intensity": 0.5}'></video>
+        </div>
       </div>
       <div id="flash"></div>
       <div id="t00" class="ov h clip" data-start="0.0" data-duration="1.95" data-track-index="2"
@@ -63,7 +65,7 @@
     <script>
       const tl = gsap.timeline({ paused: true });
       tl.set("#flash", { opacity: 0 }, 0);
-      tl.set("#cam", { transformOrigin: "55% 45%", x: 0, y: 0, filter: "blur(0px)" }, 0.0);
+      tl.set("#cam", { transformOrigin: "50% 35%", x: 0, y: 0, filter: "blur(0px)" }, 0.0);
       tl.fromTo("#cam", { scale: 1.16 }, { scale: 1.04, duration: 0.45, ease: "power3.out" }, 0.0);
       tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.02, duration: 1.55, ease: "power2.out", immediateRender: false }, 0.45);
       tl.set("#cam", { transformOrigin: "35% 30%", x: 0, y: 0, filter: "blur(0px)" }, 2.0);
