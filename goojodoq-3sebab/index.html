@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&display=block" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #cam { position: absolute; inset: 0; }
+      #cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 5; pointer-events: none; }
+      .ov { position: absolute; z-index: 12; color: #fff; }
+      .w { display: inline-block; will-change: transform, opacity; }
+      .a { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; }
+      .u .box { display: inline-block; padding: 14px 26px 15px; border-radius: 18px;
+        background: rgba(18, 18, 20, .26); border: 1px solid rgba(255, 255, 255, .32);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 38px; line-height: 1.2;
+        letter-spacing: -.2px; text-shadow: 0 1px 6px rgba(0, 0, 0, .28); }
+      .u .box .a { font-size: 44px; }
+      .u .box .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #fff;
+        margin-right: 14px; vertical-align: middle; transform: translateY(-3px); opacity: .9; }
+      .c .box { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 42px; line-height: 1.15;
+        letter-spacing: -.3px; text-shadow: 0 2px 16px rgba(0, 0, 0, .6), 0 1px 3px rgba(0, 0, 0, .5); }
+      .c .box .a { font-size: 54px; letter-spacing: 0; }
+      .h .box { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 48px; line-height: 1.1;
+        letter-spacing: -.4px; text-shadow: 0 2px 16px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .4); }
+      .h .box .a { font-size: 64px; letter-spacing: 0; }
+      .im { position: absolute; z-index: 11; width: 250px; padding: 10px 10px 12px; border-radius: 22px;
+        background: rgba(18, 18, 20, .22); border: 1px solid rgba(255, 255, 255, .34);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 14px 34px rgba(0, 0, 0, .22); }
+      .im img { display: block; width: 100%; height: 166px; object-fit: cover; border-radius: 14px; }
+      .im .cap { margin-top: 9px; text-align: center; color: #fff; font-family: "DM Sans", sans-serif;
+        font-weight: 500; font-size: 28px; letter-spacing: 0; line-height: 1.15; }
+      .im .cap i { font-family: "Instrument Serif", serif; font-size: 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.2" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="v00" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="1.0"
+          data-start="0.0" data-duration="2.3" data-media-start="13.45" data-track-index="0"></video>
+        <video id="v01" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.55"
+          data-start="2.3" data-duration="0.8" data-media-start="11.35" data-track-index="0"></video>
+        <video id="v02" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="1.0"
+          data-start="3.1" data-duration="2.0" data-media-start="18.0" data-track-index="0"></video>
+        <video id="v03" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.9"
+          data-start="5.1" data-duration="2.4" data-media-start="22.6" data-track-index="0"></video>
+        <video id="v04" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.55"
+          data-start="7.5" data-duration="2.2" data-media-start="33.8" data-track-index="0"></video>
+        <video id="v05" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.6"
+          data-start="9.7" data-duration="2.5" data-media-start="36.2" data-track-index="0"></video>
+      </div>
+      <div id="flash"></div>
+      <div id="t00" class="ov h clip" data-start="0.0" data-duration="2.25" data-track-index="2"
+        style="left:168px;top:296px;width:720px;text-align:right"><div class="box"><span class="w">3</span> <span class="w">sebab</span> <span class="w">aku</span> <span class="w">suka</span> <span class="w a">keyboard</span> <span class="w a">ni</span></div></div>
+      <div id="t01" class="ov u clip" data-start="3.15" data-duration="1.9" data-track-index="3"
+        style="left:258px;top:296px;width:630px;text-align:right"><div class="box"><span class="dot"></span><span class="w a">1.</span> <span class="w">Bunyi</span> <span class="w">keys</span> <span class="w">tak</span> <span class="w">bising.</span></div></div>
+      <div id="t02" class="ov u clip" data-start="5.199999999999999" data-duration="2.25" data-track-index="2"
+        style="left:258px;top:296px;width:630px;text-align:right"><div class="box"><span class="dot"></span><span class="w a">2.</span> <span class="w">Numpad</span> <span class="w">memang</span> <span class="w">lifesaver!</span></div></div>
+      <div id="t03" class="ov u clip" data-start="7.6" data-duration="2.05" data-track-index="3"
+        style="left:120px;top:300px;width:500px;text-align:left"><div class="box"><span class="dot"></span><span class="w a">3.</span> <span class="w">No</span> <span class="w">cable,</span> <span class="w">no</span> <span class="w">problem!</span></div></div>
+      <div id="t04" class="ov c clip" data-start="9.799999999999999" data-duration="2.4" data-track-index="2"
+        style="left:120px;top:300px;width:500px;text-align:left"><div class="box"><span class="w">Keyboard</span> <span class="w">comel,</span> <span class="w">function</span> <span class="w a">padu!</span></div></div>
+      <div id="i0" class="im clip" data-start="3.4" data-duration="4" data-track-index="4"
+        style="left:638px;top:430px"><img src="assets/img/typing.jpg" alt="" /><div class="cap">Soft &amp; <i>senyap</i></div></div>
+      <audio id="sfx00" class="clip" src="assets/sfx/pop.wav" data-start="0.45" data-duration="0.45" data-volume="0.32" data-track-index="6"></audio>
+      <audio id="sfx01" class="clip" src="assets/sfx/whoosh_air.wav" data-start="2.12" data-duration="0.5" data-volume="0.32" data-track-index="6"></audio>
+      <audio id="sfx02" class="clip" src="assets/sfx/thump.wav" data-start="2.32" data-duration="0.9" data-volume="0.42" data-track-index="7"></audio>
+      <audio id="sfx03" class="clip" src="assets/sfx/whoosh_air.wav" data-start="2.98" data-duration="0.6" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx04" class="clip" src="assets/sfx/whoosh1.wav" data-start="4.98" data-duration="0.6" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx05" class="clip" src="assets/sfx/whoosh_air.wav" data-start="7.38" data-duration="0.6" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx06" class="clip" src="assets/sfx/shimmer.wav" data-start="9.65" data-duration="0.45" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx07" class="clip" src="assets/sfx/pop.wav" data-start="3.4" data-duration="0.45" data-volume="0.3" data-track-index="7"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.set("#cam", { transformOrigin: "55% 45%", x: 0, y: 0, filter: "blur(0px)" }, 0.0);
+      tl.fromTo("#cam", { scale: 1.16 }, { scale: 1.04, duration: 0.45, ease: "power3.out" }, 0.0);
+      tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.02, duration: 1.85, ease: "power2.out", immediateRender: false }, 0.45);
+      tl.set("#cam", { transformOrigin: "35% 30%", x: 0, y: 0, filter: "blur(0px)" }, 2.3);
+      tl.fromTo("#cam", { scale: 1.22, filter: "blur(10px)" }, { scale: 1.05, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 2.3);
+      tl.to("#cam", { scale: 1.0, duration: 0.5, ease: "none" }, 2.6);
+      tl.set("#cam", { transformOrigin: "50% 35%", x: 0, y: 0, filter: "blur(0px)" }, 3.1);
+      tl.fromTo("#cam", { x: 90, scale: 1.08, filter: "blur(14px)" }, { x: 0, scale: 1.02, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 3.1);
+      tl.to("#cam", { scale: 1.0, duration: 1.68, ease: "none" }, 3.42);
+      tl.set("#cam", { transformOrigin: "50% 40%", x: 0, y: 0, filter: "blur(0px)" }, 5.1);
+      tl.fromTo("#cam", { x: 90, scale: 1.08, filter: "blur(14px)" }, { x: 0, scale: 1.02, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 5.1);
+      tl.to("#cam", { scale: 1.0, duration: 2.08, ease: "none" }, 5.42);
+      tl.set("#cam", { transformOrigin: "50% 40%", x: 0, y: 0, filter: "blur(0px)" }, 7.5);
+      tl.fromTo("#cam", { x: 90, scale: 1.08, filter: "blur(14px)" }, { x: 0, scale: 1.02, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 7.5);
+      tl.to("#cam", { scale: 1.0, duration: 1.88, ease: "none" }, 7.82);
+      tl.set("#cam", { transformOrigin: "50% 35%", x: 0, y: 0, filter: "blur(0px)" }, 9.7);
+      tl.fromTo("#flash", { opacity: 0.38 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 9.7);
+      tl.fromTo("#cam", { scale: 1.06 }, { scale: 1.0, duration: 2.5, ease: "power1.out" }, 9.7);
+      tl.set("#t00 .w:not(.a)", { opacity: 1, y: 0 }, 0.0);
+      tl.fromTo("#t00 .w.a", { opacity: 0, y: 12, scale: 1.1, filter: "blur(5px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: .38, stagger: .08, ease: "power3.out" }, 0.45);
+      tl.to("#t00", { opacity: 0, y: -6, duration: .22, ease: "power1.in" }, 2.03);
+      tl.fromTo("#t01 .box", { opacity: 0, y: 10, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .38, ease: "power2.out" }, 3.15);
+      tl.fromTo("#t01 .w", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .32, stagger: .045, ease: "power2.out" }, 3.21);
+      tl.to("#t01", { opacity: 0, y: -6, duration: .22, ease: "power1.in" }, 4.83);
+      tl.fromTo("#t02 .box", { opacity: 0, y: 10, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .38, ease: "power2.out" }, 5.199999999999999);
+      tl.fromTo("#t02 .w", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .32, stagger: .045, ease: "power2.out" }, 5.26);
+      tl.to("#t02", { opacity: 0, y: -6, duration: .22, ease: "power1.in" }, 7.23);
+      tl.fromTo("#t03 .box", { opacity: 0, y: 10, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .38, ease: "power2.out" }, 7.6);
+      tl.fromTo("#t03 .w", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .32, stagger: .045, ease: "power2.out" }, 7.66);
+      tl.to("#t03", { opacity: 0, y: -6, duration: .22, ease: "power1.in" }, 9.43);
+      tl.fromTo("#t04 .w", { opacity: 0, y: 14, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .42, stagger: .06, ease: "power2.out" }, 9.799999999999999);
+      tl.to("#t04", { opacity: 0, y: -6, duration: .22, ease: "power1.in" }, 11.98);
+      tl.fromTo("#i0", { opacity: 0, y: 18, scale: .94, rotation: -2 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: .45, ease: "back.out(1.3)" }, 3.4);
+      tl.to("#i0", { y: -6, duration: 3.0, ease: "sine.inOut" }, 3.85);
+      tl.to("#i0", { opacity: 0, scale: .96, duration: .28, ease: "power1.in" }, 7.1);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

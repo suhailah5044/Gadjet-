@@ -8,3 +8,6 @@ goojodoq-keyboard/assets/footage.mp4
 goojodoq-keyboard/renders/work-*/
 goojodoq-keyboard/renders/.*hf-transaction*/
 goojodoq-keyboard/.hyperframes/
+goojodoq-*/renders/work-*/
+goojodoq-*/renders/.*hf-transaction*/
+goojodoq-*/.hyperframes/
