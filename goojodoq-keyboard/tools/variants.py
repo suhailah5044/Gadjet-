@@ -32,7 +32,7 @@ SLAM_RAMP = {"ramp": [(0, 1.7), (0.28, 0.45), (0.6, 0.45), (0.8, 1.2)]}   # whip
 # and gets its own framing + grade, so the five posts don't read as the same video.
 
 # ---------- 1. "3 sebab" (~12s) - opens on the box, clean-studio grade, framed tighter ----------
-C = [(0.3, 2.3, "50% 30%", "hook"),      # holding the box
+C = [(0.05, 2.3, "50% 30%", "hook"),     # holding the box (ends before the 2.37s cut)
      (11.35, 0.8, "35% 30%", "slam", SLAM_RAMP),
      (18.0, 2.0, "50% 35%", "whip"),     # wide typing
      (22.6, 2.4, "50% 40%", "whip"),     # numpad
@@ -46,7 +46,7 @@ build(project("3sebab"), C, [
     ("u", "*3.* No cable, no problem!", S[4] + 0.1, S[5] - 0.05, TOP_L),
     ("c", "Keyboard comel, function *padu!*", S[5] + 0.1, T, TOP_L),
 ], imgs=[("typing.jpg", "Soft &amp; <i>senyap</i>", S[2] + 0.3, IMG_R, 430)],
-    vol={**TYPING, 0.3: 0.6}, zoom=(1.1, "55% 45%"), grade={"preset": "clean-studio", "intensity": 0.8})
+    vol={**TYPING, 0.05: 0.6}, zoom=(1.1, "55% 45%"), grade={"preset": "clean-studio", "intensity": 0.8})
 
 # ---------- 2. ASMR typing (~12s) - opens on the numpad, warm grade, closer on the hands ----------
 C = [(22.6, 2.3, "50% 40%", "cut"),      # numpad typing
