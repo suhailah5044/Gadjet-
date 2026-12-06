@@ -4,12 +4,14 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html
 
 # (src_in, dur, transform-origin, transition)
 CLIPS = [
-    (0.3, 2.0, "50% 30%", None),
+    (13.45, 1.8, "55% 45%", "hook"),    # COLD OPEN: typing close-up (payoff first)
+    (11.35, 0.8, "35% 30%", "slam"),    # keyboard thrust at the lens
+    (0.3, 1.7, "50% 30%", "punch"),     # back to the story: the box
     (2.4, 4.2, "50% 40%", "whip"),
     (6.9, 1.5, "40% 35%", "punch"),
-    (10.4, 2.9, "60% 30%", "whip"),
-    (13.4, 4.2, "50% 40%", "settle"),
-    (18.0, 1.6, "50% 35%", "punch"),
+    (9.8, 1.5, "50% 30%", "whip"),
+    (15.3, 2.6, "50% 40%", "settle"),
+    (18.0, 1.9, "50% 35%", "punch"),
     (20.0, 1.8, "45% 30%", "punch"),
     (22.6, 3.2, "50% 40%", "whip"),
     (25.9, 2.0, "50% 35%", "punch"),
@@ -34,30 +36,29 @@ LOW_L = dict(left=120, top=1110, width=560, align="left")
 # kind: "u" = USP (glass box, DM Sans) ; "c" = catchy (Instrument Serif italic, no box)
 # text: words wrapped in *..* get the serif-italic accent
 TEXT = [
-    ("c", "Office setup *upgrade!*", 0.20, 1.95, TOP_R),
-    ("c", "No cable, *no problem!*", 2.30, 4.10, TOP_R),
-    ("u", "Plug & play, super easy!", 4.20, 5.95, TOP_R),
-    ("u", "Bateri pun dah included!", 6.00, 7.65, TOP_R),
-    ("u", "Smooth & comfy.", 10.75, 12.60, TOP_R),
-    ("u", "Bunyi keys tak bising.", 12.68, 14.72, TOP_R),
-    ("c", "Typing mood *terus ON!*", 14.88, 16.35, TOP_R),
-    ("u", "Siap ada numeric keypad!", 18.30, 19.80, TOP_R),
-    ("u", "Easy untuk key-in numbers.", 19.85, 21.42, TOP_R),
-    ("u", "Adjustable feet for comfy typing.", 21.50, 23.36, TOP_R),
-    ("u", "Mouse ada 3 DPI levels.", 23.45, 25.25, LOW_L),
-    ("u", "Silent click, tak ganggu orang.", 25.45, 27.15, TOP_L),
-    ("u", "Siap ada forward & back button.", 27.20, 28.95, TOP_L),
-    ("u", "Wireless connection up to 10m.", 29.10, 31.05, TOP_L),
-    ("c", "Pretty setup, *practical function!*", 31.25, 33.70, TOP_L),
+    ("h", "Typing mood *terus ON!*", 0.00, 1.75, TOP_R),
+    ("c", "Office setup *upgrade!*", 2.75, 4.25, TOP_R),
+    ("c", "No cable, *no problem!*", 4.45, 6.20, TOP_R),
+    ("u", "Plug & play, super easy!", 6.30, 8.05, TOP_R),
+    ("u", "Bateri pun dah included!", 8.10, 9.95, TOP_R),
+    ("u", "Smooth & comfy.", 11.65, 13.45, TOP_R),
+    ("u", "Bunyi keys tak bising.", 13.52, 15.90, TOP_R),
+    ("u", "Siap ada numeric keypad!", 17.90, 19.40, TOP_R),
+    ("u", "Easy untuk key-in numbers.", 19.45, 21.02, TOP_R),
+    ("u", "Adjustable feet for comfy typing.", 21.10, 22.96, TOP_R),
+    ("u", "Mouse ada 3 DPI levels.", 23.05, 24.85, LOW_L),
+    ("u", "Silent click, tak ganggu orang.", 24.98, 26.76, TOP_L),
+    ("u", "Siap ada forward & back button.", 26.80, 28.55, TOP_L),
+    ("u", "Wireless connection up to 10m.", 28.70, 30.65, TOP_L),
+    ("c", "Pretty setup, *practical function!*", 30.85, 33.30, TOP_L),
 ]
 
-# image overlays, 4s each: (file, caption, start, left, top) -- right side, under the top-band text
 IMGS = [
-    ("keys.jpg", "Retro <i>round keys</i>", 2.40, 638, 430),
-    ("typing.jpg", "Soft &amp; <i>senyap</i>", 11.00, 638, 430),
-    ("tilt.jpg", "2-level <i>stand</i>", 19.40, 638, 400),
-    ("mouse.jpg", "3 DPI, <i>silent</i>", 25.00, 638, 296),
-    ("sleep.jpg", "Auto <i>sleep</i>", 29.05, 638, 296),
+    ("keys.jpg", "Retro <i>round keys</i>", 4.80, 638, 430),
+    ("typing.jpg", "Soft &amp; <i>senyap</i>", 11.75, 638, 430),
+    ("tilt.jpg", "2-level <i>stand</i>", 19.00, 638, 400),
+    ("mouse.jpg", "3 DPI, <i>silent</i>", 24.60, 638, 296),
+    ("sleep.jpg", "Auto <i>sleep</i>", 28.65, 638, 296),
 ]
 
 # SFX — kept few, on transitions + image pops only
@@ -68,6 +69,11 @@ for i, c in enumerate(CLIPS):
         SFX.append(("whoosh1.wav" if i % 2 else "whoosh_air.wav", s - 0.12, 0.6, 0.30))
     elif tr == "settle":
         SFX.append(("swoosh.wav", s - 0.05, 0.6, 0.28))
+    elif tr == "hook":
+        SFX.append(("pop.wav", 0.45, 0.45, 0.32))
+    elif tr == "slam":
+        SFX.append(("whoosh_air.wav", s - 0.18, 0.5, 0.32))
+        SFX.append(("thump.wav", s + 0.02, 0.9, 0.42, 7))
     elif tr == "flash":
         SFX.append(("shimmer.wav", s - 0.05, 0.45, 0.30))
 for f, cap, s, *_ in IMGS:
@@ -128,8 +134,12 @@ html.append(f'''<!doctype html>
 
       /* Catchy: no box, serif accent + DM Sans */
       .c .box {{ font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 42px; line-height: 1.15;
-        letter-spacing: -.3px; text-shadow: 0 2px 14px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .35); }}
+        letter-spacing: -.3px; text-shadow: 0 2px 16px rgba(0, 0, 0, .6), 0 1px 3px rgba(0, 0, 0, .5); }}
       .c .box .a {{ font-size: 54px; letter-spacing: 0; }}
+      /* Hook: same pair, one step up, visible on frame 0 */
+      .h .box {{ font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 48px; line-height: 1.1;
+        letter-spacing: -.4px; text-shadow: 0 2px 16px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .35); }}
+      .h .box .a {{ font-size: 64px; letter-spacing: 0; }}
 
       /* image overlay */
       .im {{ position: absolute; z-index: 11; width: 250px; padding: 10px 10px 12px; border-radius: 22px;
@@ -174,6 +184,12 @@ for i, (src, dur, org, tr) in enumerate(CLIPS):
     elif tr == "whipy":
         js.append(f'tl.fromTo("#cam", {{ y: -110, scale: 1.08, filter: "blur(14px)" }}, {{ y: 0, scale: 1.02, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }}, {s});')
         js.append(f'tl.to("#cam", {{ scale: 1.0, duration: {round(dur - 0.32, 2)}, ease: "none" }}, {s + 0.32});')
+    elif tr == "hook":
+        js.append(f'tl.fromTo("#cam", {{ scale: 1.16 }}, {{ scale: 1.04, duration: 0.45, ease: "power3.out" }}, {s});')
+        js.append(f'tl.fromTo("#cam", {{ scale: 1.1 }}, {{ scale: 1.02, duration: {round(dur - 0.45, 2)}, ease: "power2.out", immediateRender: false }}, {s + 0.45});')
+    elif tr == "slam":
+        js.append(f'tl.fromTo("#cam", {{ scale: 1.22, filter: "blur(10px)" }}, {{ scale: 1.05, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }}, {s});')
+        js.append(f'tl.to("#cam", {{ scale: 1.0, duration: {round(dur - 0.3, 2)}, ease: "none" }}, {s + 0.3});')
     elif tr == "punch":
         js.append(f'tl.fromTo("#cam", {{ scale: 1.07 }}, {{ scale: 1.03, duration: {dur}, ease: "power2.out" }}, {s});')
     elif tr == "settle":
@@ -185,7 +201,10 @@ for i, (src, dur, org, tr) in enumerate(CLIPS):
 # text: gentle (50%) motion — small rise + fade, word stagger
 for k, (kind, text, s, e, z) in enumerate(TEXT):
     sel = f"#t{k:02d}"
-    if kind == "u":
+    if kind == "h":
+        js.append(f'tl.fromTo("{sel} .w:nth-child(-n+2)", {{ opacity: 1, y: 0 }}, {{ opacity: 1, y: 0, duration: .01 }}, 0);')
+        js.append(f'tl.fromTo("{sel} .w:nth-child(n+3)", {{ opacity: 0, y: 12, scale: 1.1, filter: "blur(5px)" }}, {{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: .38, stagger: .08, ease: "power3.out" }}, .45);')
+    elif kind == "u":
         js.append(f'tl.fromTo("{sel} .box", {{ opacity: 0, y: 10, scale: .98 }}, {{ opacity: 1, y: 0, scale: 1, duration: .38, ease: "power2.out" }}, {s});')
         js.append(f'tl.fromTo("{sel} .w", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: .32, stagger: .045, ease: "power2.out" }}, {s + .06});')
     else:
