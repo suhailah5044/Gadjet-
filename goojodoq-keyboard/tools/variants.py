@@ -56,8 +56,8 @@ C = [(22.6, 2.3, "50% 40%", "cut"),      # numpad typing
      (13.45, 3.0, "55% 45%", "cut")]     # typing close-up last
 S, T = starts_of(C)
 build(project("asmr"), C, [
-    ("h", "Dengar ni… *senyap gila*", 0.0, S[1] - 0.05, TOP_R),
-    ("u", "Bunyi keys tak bising.", S[2] + 0.05, S[3] - 0.05, TOP_R),
+    ("h", "Bunyi typing dia… *satisfying!*", 0.0, S[1] - 0.05, TOP_R),
+    ("u", "Smooth & comfy.", S[2] + 0.05, S[3] - 0.05, TOP_R),
     ("c", "Typing mood *terus ON!*", S[4] + 0.3, T, TOP_R),
 ], vol={13.45: 1.0, 15.3: 1.0, 18.0: 1.0, 20.0: 1.0, 22.6: 1.0}, quiet=True,
     extra_sfx=[("pop.wav", 0.45, 0.45, 0.22)],
