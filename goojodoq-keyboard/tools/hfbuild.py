@@ -83,7 +83,7 @@ def auto_sfx(clips, starts, imgs, quiet=False):
     return sfx
 
 
-def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_vol=0.55, zoom=None, grade=None):
+def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_vol=0.55, zoom=None, grade=None, extra_html="", extra_js=()):
     """zoom=(scale, origin) reframes every shot; grade=data-color-grading payload; a clip may carry a 5th
     item: {"rate": 0.8} or {"ramp": [(t, v), ...]} (speed ramp, clip seconds)."""
     vol = vol or {}
@@ -119,6 +119,8 @@ def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_v
     if zoom:
         h.append('        </div>')
     h.append('      </div>\n      <div id="flash"></div>')
+    if extra_html:
+        h.append(extra_html)
     for k, (kind, txt, s, e, z) in enumerate(text):
         dot = '<span class="dot"></span>' if kind == "u" else ""
         h.append(f'''      <div id="t{k:02d}" class="ov {kind} clip" data-start="{s}" data-duration="{round(e - s, 2)}" data-track-index="{2 + k % 2}"
@@ -171,6 +173,7 @@ def build(out, clips, text, imgs=(), vol=None, extra_sfx=(), quiet=False, base_v
         js.append(f'tl.fromTo("{sel}", {{ opacity: 0, y: 18, scale: .94, rotation: -2 }}, {{ opacity: 1, y: 0, scale: 1, rotation: 0, duration: .45, ease: "back.out(1.3)" }}, {s});')
         js.append(f'tl.to("{sel}", {{ y: -6, duration: 3.0, ease: "sine.inOut" }}, {round(s + .45, 2)});')
         js.append(f'tl.to("{sel}", {{ opacity: 0, scale: .96, duration: .28, ease: "power1.in" }}, {round(s + 4 - .3, 2)});')
+    js.extend(extra_js)
     js.append('window.__timelines["main"] = tl;')
     h.append('    </div>\n    <script>\n      ' + "\n      ".join(js) + '\n    </script>\n  </body>\n</html>\n')
     open(out, "w").write("\n".join(h))
