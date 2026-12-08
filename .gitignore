@@ -6,4 +6,5 @@ jeep-earbuds/renders/work-*/
 jeep-earbuds/renders/.*hf-transaction*/
 furycube-titan/assets/footage.mp4
 furycube-titan/.hyperframes/
-furycube-titan/renders/
+furycube-titan/renders/work-*/
+furycube-titan/renders/.*hf-transaction*/
