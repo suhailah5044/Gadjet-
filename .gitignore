@@ -4,3 +4,6 @@ jeep-earbuds/boards/storyboard.png
 node_modules/
 jeep-earbuds/renders/work-*/
 jeep-earbuds/renders/.*hf-transaction*/
+furycube-titan/assets/footage.mp4
+furycube-titan/.hyperframes/
+furycube-titan/renders/

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "DS"; src: url("assets/fonts/DMSerifDisplay-Italic.ttf"); }
+      @font-face { font-family: "PJ"; src: url("assets/fonts/PlusJakartaSans[wght].ttf"); font-weight: 200 800; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "PJ", sans-serif; }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 30%; }
+      #cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 30; pointer-events: none; }
+
+      /* overlay type: white only, no boxes */
+      .ov { position: absolute; z-index: 10; color: #fff; line-height: 1;
+            text-shadow: 0 2px 12px rgba(0,0,0,.5), 0 0 3px rgba(0,0,0,.35); }
+      .ov.r { text-align: right; }
+      .sr { font-family: "DS", serif; font-size: 67px; line-height: 1.02; }
+      .sr.L { font-size: 119px; } .sr.XL { font-size: 162px; line-height: .86; }
+      .sn { font-family: "PJ", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: .24em; margin-top: 13px; }
+      .sn.top { margin: 0 0 12px; }
+      .sn.soft { font-weight: 500; letter-spacing: .08em; opacity: .88; }
+      .ln { height: 3px; background: #fff; margin-top: 15px; opacity: .9; transform-origin: 100% 50%; }
+      .w { display: inline-block; }
+      .shine { background: linear-gradient(100deg, #fff 40%, #fff7d6 50%, #fff 60%); background-size: 300% 100%;
+               background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .img { position: absolute; z-index: 9; border-radius: 24px; overflow: hidden;
+             border: 4px solid rgba(255,255,255,.92); box-shadow: 0 16px 44px rgba(0,0,0,.35); }
+      .img img { display: block; width: 100%; }
+      #disc { position: absolute; left: 0; right: 0; top: 1568px; z-index: 8; text-align: center;
+              font: 500 17px/1.35 "PJ", sans-serif; color: rgba(255,255,255,.78);
+              text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.48" data-width="1080" data-height="1920">
+      <div id="cam">
+        <!-- HOOK: question (src 61.24) then answer (src 31.18); neither is reused in the body -->
+        <video id="v-a" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="0" data-duration="2.26" data-media-start="61.24" data-track-index="0"></video>
+        <video id="v-b" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="2.26" data-duration="3.48" data-media-start="31.18" data-track-index="0"></video>
+        <!-- BODY -->
+        <video id="v-c" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="5.74" data-duration="9.42" data-media-start="0" data-track-index="0"></video>
+        <video id="v-d" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="15.16" data-duration="14.44" data-media-start="16.68" data-track-index="0"></video>
+        <video id="v-e" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="29.6" data-duration="3.18" data-media-start="41.3" data-track-index="0"></video>
+        <video id="v-f" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="32.78" data-duration="2.3" data-media-start="63.54" data-track-index="0"></video>
+        <video id="v-g" class="clip" src="assets/footage.mp4" playsinline data-has-audio="true"
+          data-start="35.08" data-duration="2.4" data-media-start="79.4" data-track-index="0"></video>
+      </div>
+      <div id="flash"></div>
+
+      <!-- 01 hook question · right top -->
+      <div id="g1" class="clip ov r" data-start="0" data-duration="2.24" data-track-index="2" style="right:104px;top:288px">
+        <div id="g1a" class="sn top">2 KEPING SEKALI</div><div id="g1b" class="sr">berbaloi tak?</div>
+      </div>
+      <!-- 02 hook answer · left top -->
+      <div id="g2" class="clip ov" data-start="2.3" data-duration="2.3" data-track-index="2" style="left:76px;top:288px">
+        <div id="g2a" class="sn top">TAK PERLU<br>HANTAR KEDAI</div><div id="g2b" class="sr" style="font-size:54px">pasang<br>sendiri je.</div>
+      </div>
+      <!-- 03 berbaloi · right, curtain -->
+      <div id="g3" class="clip ov r" data-start="5.84" data-duration="2.04" data-track-index="2" style="right:104px;top:518px">
+        <div id="g3a" class="sn top">PEMBELIAN PALING</div><div id="g3b" class="sr">&ldquo;berbaloi&rdquo;</div>
+      </div>
+      <!-- 04 brand · right top, above the box -->
+      <div id="g4" class="clip ov r" data-start="8.0" data-duration="4.3" data-track-index="2" style="right:104px;top:278px">
+        <div id="g4a" class="sn top">FURYCUBE</div><div id="g4b" class="sr">Titan 9H</div>
+        <div id="g4c" class="ln" style="width:170px;margin-left:auto"></div>
+      </div>
+      <!-- 05 2 keping · right top -->
+      <div id="g5" class="clip ov r" data-start="12.6" data-duration="2.52" data-track-index="2" style="right:104px;top:288px">
+        <div id="g5a" class="sn top">DALAM 1 BOX ADA</div><div id="g5b" class="sr XL">2</div><div id="g5c" class="sn">KEPING</div>
+      </div>
+      <!-- 06 easy install label + one-step image (4s) · right top -->
+      <div id="g6" class="clip ov r" data-start="15.25" data-duration="2.7" data-track-index="2" style="right:104px;top:286px">
+        <div class="sn" style="margin:0"><span id="g6t">01 &mdash; ONE-STEP</span></div>
+      </div>
+      <div id="i1" class="clip img" data-start="15.35" data-duration="4.0" data-track-index="3" style="right:104px;top:336px;width:230px">
+        <img src="assets/img/09-one-step.jpg" alt="" />
+      </div>
+      <!-- 07 Furycube box image (4s) · left, wide shot -->
+      <div id="i2" class="clip img" data-start="19.4" data-duration="4.0" data-track-index="3" style="left:76px;top:470px;width:300px">
+        <img src="assets/img/01-furycube-box.jpg" alt="" />
+      </div>
+      <!-- 08 28° privacy · right, curtain -->
+      <div id="g8" class="clip ov r" data-start="21.6" data-duration="3.4" data-track-index="2" style="right:104px;top:500px">
+        <div id="g8a" class="sr L">28&deg;</div><div id="g8b" class="sn">PRIVACY ANTI-PEEP</div>
+        <div id="g8c" class="sn" style="opacity:.85;margin-top:24px">MATTE</div><div id="g8d" class="sn" style="opacity:.85">CLEAR HD</div>
+      </div>
+      <!-- 09 auto align · right top, only while the space above her head is clear -->
+      <div id="g9" class="clip ov r" data-start="27.05" data-duration="1.45" data-track-index="2" style="right:104px;top:288px">
+        <div id="g9a" class="sr">auto align</div>
+        <div class="sn"><span id="g9b" class="w">PRESS</span> <span id="g9c" class="w">&middot; PULL</span> <span id="g9d" class="w">&middot; SIAP</span></div>
+      </div>
+      <!-- 10 9H · left top + perfect-fit image (4s) right top -->
+      <div id="g10" class="clip ov" data-start="29.7" data-duration="3.0" data-track-index="2" style="left:76px;top:288px">
+        <div id="g10a" class="sr L">9H</div><div id="g10b" class="sn">HARDNESS</div>
+        <div id="g10c" class="sn soft">anti-crack<br>scratch resistant</div>
+      </div>
+      <div id="i3" class="clip img" data-start="29.8" data-duration="4.0" data-track-index="3" style="right:104px;top:300px;width:250px">
+        <img src="assets/img/07-perfect-fit.jpg" alt="" />
+      </div>
+      <!-- 11 mudah pecah? · left, curtain -->
+      <div id="g11" class="clip ov" data-start="32.88" data-duration="2.16" data-track-index="2" style="left:66px;top:518px">
+        <div id="g11a" class="sr" style="font-size:60px">mudah<br>pecah?</div>
+        <div id="g11b" class="sn" style="letter-spacing:.1em">SHOCKPROOF<br>ANTI-CRACK</div>
+      </div>
+      <!-- 12 CTA · right top -->
+      <div id="g12" class="clip ov r" data-start="35.2" data-duration="2.28" data-track-index="2" style="right:104px;top:288px">
+        <div id="g12a" class="sn top">BUY 1</div><div id="g12b" class="sr">get 1 free</div>
+        <div id="g12c" class="sn soft">selagi stok ada</div>
+      </div>
+
+      <!-- SFX: 10 soft hits, no music -->
+      <audio id="s01" class="clip" src="assets/sfx/pop1.wav" data-start="0.5" data-duration="0.09" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="s02" class="clip" src="assets/sfx/whoosh2.wav" data-start="2.16" data-duration="0.4" data-volume="0.26" data-track-index="6"></audio>
+      <audio id="s03" class="clip" src="assets/sfx/pop2.wav" data-start="14.48" data-duration="0.11" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="s04" class="clip" src="assets/sfx/tick.wav" data-start="15.3" data-duration="0.03" data-volume="0.22" data-track-index="6"></audio>
+      <audio id="s05" class="clip" src="assets/sfx/whoosh1.wav" data-start="19.36" data-duration="0.5" data-volume="0.22" data-track-index="6"></audio>
+      <audio id="s06" class="clip" src="assets/sfx/tick.wav" data-start="21.62" data-duration="0.03" data-volume="0.28" data-track-index="6"></audio>
+      <audio id="s07" class="clip" src="assets/sfx/whoosh2.wav" data-start="27.0" data-duration="0.4" data-volume="0.22" data-track-index="6"></audio>
+      <audio id="s08" class="clip" src="assets/sfx/whoosh1.wav" data-start="29.5" data-duration="0.5" data-volume="0.26" data-track-index="6"></audio>
+      <audio id="s09" class="clip" src="assets/sfx/whoosh2.wav" data-start="32.68" data-duration="0.4" data-volume="0.26" data-track-index="6"></audio>
+      <audio id="s10" class="clip" src="assets/sfx/impact.wav" data-start="35.42" data-duration="0.6" data-volume="0.3" data-track-index="6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 0, y: 24, filter: "blur(8px)" }, ON = { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" };
+      const enter = (sel, t) => tl.fromTo(sel, IN, ON, t);
+      const leave = (sel, t) => tl.to(sel, { opacity: 0, y: -14, duration: 0.24, ease: "power2.in" }, t);
+
+      // camera: slow push-in per shot, small punch-ins on jump cuts (scale about upper third)
+      const shots = [[0, 2.26, 1.0, 1.03], [2.26, 3.48, 1.0, 1.02], [5.74, 2.18, 1.0, 1.02], [7.92, 4.62, 1.03, 1.06],
+                     [12.54, 2.62, 1.0, 1.02], [15.16, 2.96, 1.04, 1.06], [18.12, 6.62, 1.0, 1.04], [24.74, 4.86, 1.02, 1.05],
+                     [29.6, 3.18, 1.0, 1.03], [32.78, 2.3, 1.03, 1.05], [35.08, 2.4, 1.0, 1.04]];
+      shots.forEach(([t, d, a, b]) => tl.fromTo("#cam", { scale: a }, { scale: b, duration: d, ease: "none", immediateRender: false }, t));
+      tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.0, duration: 0.3, ease: "power3.out" }, 0);          // opening punch
+      // whip-pans (A→B, E→F)
+      [2.26, 32.78].forEach(t => {
+        tl.fromTo("#cam", { x: 0, filter: "blur(0px)" }, { x: -70, filter: "blur(14px)", duration: 0.08, ease: "power2.in", immediateRender: false }, t - 0.08);
+        tl.fromTo("#cam", { x: 70, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.14, ease: "power2.out", immediateRender: false }, t);
+      });
+      // zoom-punch into E
+      tl.fromTo("#cam", { scale: 1.1 }, { scale: 1.0, duration: 0.3, ease: "power3.out", immediateRender: false }, 29.6);
+      // soft white flashes (hook → body, F → CTA)
+      [5.74, 35.08].forEach(t => tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power1.out", immediateRender: false }, t));
+
+      // 01 hook question
+      enter("#g1a", 0.08); tl.fromTo("#g1b", { opacity: 0, scale: .86, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.2)" }, 0.5);
+      leave("#g1", 2.0);
+      // 02 hook answer: lines rise one by one
+      enter("#g2a", 2.34); enter("#g2b", 2.95); leave("#g2", 4.3);
+      // 03 quote: blur → sharp
+      enter("#g3a", 5.9); tl.fromTo("#g3b", { opacity: 0, filter: "blur(14px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: .55, ease: "power2.out" }, 7.2);
+      leave("#g3", 7.64);
+      // 04 brand + drawn line
+      enter("#g4a", 8.05); enter("#g4b", 9.4); tl.fromTo("#g4c", { scaleX: 0 }, { scaleX: 1, duration: .6, ease: "power2.inOut" }, 9.7);
+      leave("#g4", 12.06);
+      // 05 count pop
+      enter("#g5a", 12.66); tl.fromTo("#g5b", { opacity: 0, scale: .5, transformOrigin: "100% 60%" }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2.4)" }, 14.48);
+      enter("#g5c", 14.68);
+      // 06 typewriter label
+      tl.fromTo("#g6t", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .7, ease: "steps(13)" }, 15.3);
+      leave("#g6", 17.7);
+      // image cards: slide from their side, hold 4s, fade
+      const card = (sel, t, fromX) => {
+        tl.fromTo(sel, { opacity: 0, x: fromX, scale: .96 }, { opacity: 1, x: 0, scale: 1, duration: .5, ease: "power3.out" }, t);
+        tl.to(sel, { opacity: 0, scale: .97, duration: .25, ease: "power2.in" }, t + 3.75);
+      };
+      card("#i1", 15.35, 60); card("#i2", 19.4, -60); card("#i3", 29.8, 60);
+      // 08 28° mask reveal, options follow the voice
+      tl.fromTo("#g8a", { clipPath: "inset(100% 0 0 0)", y: 30 }, { clipPath: "inset(0% 0 0 0)", y: 0, duration: .5, ease: "power3.out" }, 21.62);
+      enter("#g8b", 21.9); enter("#g8c", 23.45); enter("#g8d", 23.7); leave("#g8", 24.74);
+      // 09 words step in
+      enter("#g9a", 27.08); enter("#g9b", 27.22); enter("#g9c", 27.36); enter("#g9d", 27.5); leave("#g9", 28.26);
+      // 10 spec slides from left
+      tl.fromTo("#g10a", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: .45, ease: "power3.out" }, 29.75);
+      enter("#g10b", 30.0); enter("#g10c", 30.3); leave("#g10", 32.46);
+      // 11 question, then label
+      enter("#g11a", 32.94); enter("#g11b", 33.8); leave("#g11", 34.84);
+      // 12 CTA pop + shine
+      enter("#g12a", 35.25);
+      tl.fromTo("#g12b", { opacity: 0, scale: .84, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2)" }, 35.44);
+      enter("#g12c", 35.7);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
