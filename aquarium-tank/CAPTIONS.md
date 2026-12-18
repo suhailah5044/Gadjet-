@@ -1,4 +1,4 @@
-# Aquarium tank: 5 edit + caption posting
+# Aquarium tank: 10 edit + caption posting
 
 Semua video 1080x1920, 11–14 saat. Muzik beat dalam video ni saya buat sendiri (bebas hak cipta).
 Kalau nak lagi viral, boleh perlahankan atau mute muzik tu dan tambah *trending sound* terus dalam app Shopee/TikTok.
@@ -64,7 +64,69 @@ Vibe? Premium 🤍 rate 1–10 👇
 
 ---
 
+## V6: Jom tour (`renders/aquarium-v6.mp4`)
+**Hook:** Jom tour tank baru 🏠 tengok DEKAT-DEKAT 👀
+
+**Caption:**
+Jom tour dekat-dekat 👀 kaca clear, grid kemas, atas ada lampu, bawah ada filter. Lengkap! 🏠✨
+Link kat bawah 🛒
+
+#aquarium #tanktour #tankikan #aquascape #fyp #shopeemy
+
+---
+
+## V7: 3 sebab worth (`renders/aquarium-v7.mp4`)
+**Hook:** 3 sebab tank ni WORTH gila 🔥
+
+**Caption:**
+3 sebab tank ni worth 🔥
+1️⃣ Lampu LED, nampak mahal
+2️⃣ Kabinet storage, simpan semua barang
+3️⃣ Filter sorok dalam kabinet
+Worth tak? Komen 👇
+
+#aquarium #tankikan #worthit #kabinetaquarium #fyp #shopeemy
+
+---
+
+## V8: Healing corner (`renders/aquarium-v8.mp4`)
+**Hook:** Penat kerja? tengok ni KEJAP 🫧
+
+**Caption:**
+Penat kerja? Tengok ni kejap 🫧
+Dengar air mengalir, tengok bubbles naik… terus rasa tenang 😌
+Buat healing corner sendiri, link kat bawah 🛒
+
+#healing #aquarium #satisfying #relax #roomdecor #fyp #shopeemy
+
+---
+
+## V9: Tag kawan (`renders/aquarium-v9.mp4`)
+**Hook:** Tag kawan yang WAJIB ada tank ni 👀
+
+**Caption:**
+Tag kawan yang suka bela ikan 🐟, suka bilik kemas, suka aesthetic ✨, atau perlu healing 🫧 👇👇
+
+#tagkawan #aquarium #ikanhias #aesthetic #fyp #shopeemy
+
+---
+
+## V10: Green flag (`renders/aquarium-v10.mp4`)
+**Hook:** Green flag tank ikan yang KITA SUKA 🟢
+
+**Caption:**
+Green flag tank ikan 🟢
+✅ Kabinet tutup kemas
+✅ Paip tersorok
+✅ Lampu terang
+✅ Design putih clean
+Semua green flag. Link kat bawah 🛒
+
+#greenflag #aquarium #tankikan #minimalis #fyp #shopeemy
+
+---
+
 ### Tips posting
-- Post 1 video sehari, jangan sekali gus 5. Algoritma suka konsisten.
+- Post 1 video sehari (10 video = 10 hari content), jangan sekali gus. Algoritma suka konsisten.
 - Mula dengan V1 atau V4 (hook paling kuat).
 - Pin komen: "Saiz/harga tanya je kat DM 💬", atau letak harga dalam listing, bukan dalam video.

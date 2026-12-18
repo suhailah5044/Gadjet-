@@ -1,4 +1,4 @@
-"""Generate the five short edits (v1.html ... v5.html) from one spec each.
+"""Generate the short edits (v1 ... v10) from one spec each; writes index.html for one video at a time.
 
 Footage: assets/footage.mp4 is the cleaned master (watermark + letterbox removed), same
 timeline as the original upload, so `src` below is seconds in the original clip.
@@ -100,6 +100,72 @@ VIDEOS = {
             (56.6, 5, 1.00, 1.08, None, None),
         ],
         "cta": ["Nak satu? 🛒", "Tekan link produk kat bawah"],
+    },
+    "v6": {
+        "title": "Jom tour tank",
+        "hook": ["Jom tour tank baru 🏠", "tengok *DEKAT-DEKAT* 👀"],
+        "shots": [
+            (9.2, 5, 1.00, 1.08, None, None),
+            (16.0, 4, 1.00, 1.10, "mula dari *LUAR*...", None),
+            (18.5, 4, 1.04, 1.12, "kaca dia *CLEAR*", None),
+            (21.5, 4, 1.00, 1.08, "grid bawah pun *KEMAS*", None),
+            (28.4, 3, 1.10, 1.00, "atas ada *LAMPU*", "💡 LAMPU LED"),
+            (39.0, 3, 1.00, 1.08, "bawah ada *FILTER*", "🫧 FILTER DALAM KABINET"),
+            (56.4, 5, 1.00, 1.08, None, None),
+        ],
+        "cta": ["Lengkap kan? 🛒", "Tekan link produk kat bawah"],
+    },
+    "v7": {
+        "title": "3 sebab worth",
+        "hook": ["3 sebab tank ni", "*WORTH* gila 🔥"],
+        "shots": [
+            (13.0, 5, 1.12, 1.02, None, None),
+            (28.5, 4, 1.10, 1.00, "lampu terang, nampak *MAHAL*", "#1 LAMPU LED"),
+            (6.1, 4, 1.00, 1.10, "simpan barang dalam *KABINET*", "#2 KABINET STORAGE"),
+            (39.0, 3, 1.06, 1.00, "filter *SOROK* dalam", "#3 FILTER DALAM"),
+            (31.6, 3, 1.00, 1.08, "air nampak *JERNIH* ✨", None),
+            (56.5, 5, 1.00, 1.08, None, None),
+        ],
+        "cta": ["Worth tak? 🔥", "Tekan link produk kat bawah"],
+    },
+    "v8": {
+        "title": "Healing corner",
+        "hook": ["Penat kerja?", "tengok ni *KEJAP* 🫧"],
+        "shots": [
+            (52.5, 5, 1.00, 1.12, None, None),
+            (31.3, 4, 1.00, 1.06, "dengar air mengalir...", None),
+            (10.0, 4, 1.00, 1.06, "tengok bubbles naik...", None),
+            (28.6, 3, 1.06, 1.00, "tutup lampu bilik 💡", None),
+            (3.5, 3, 1.00, 1.08, "terus rasa *TENANG*", None),
+            (57.0, 4, 1.00, 1.06, None, None),
+        ],
+        "cta": ["Healing corner kau 🛒", "Tekan link produk kat bawah"],
+    },
+    "v9": {
+        "title": "Tag kawan",
+        "hook": ["Tag kawan yang", "*WAJIB* ada tank ni 👀"],
+        "shots": [
+            (56.2, 5, 1.12, 1.02, None, None),
+            (16.5, 3, 1.00, 1.08, "yang suka bela *IKAN* 🐟", None),
+            (6.2, 3, 1.00, 1.08, "yang suka bilik *KEMAS*", None),
+            (29.0, 3, 1.10, 1.00, "yang suka *AESTHETIC* ✨", None),
+            (52.8, 3, 1.04, 1.14, "yang perlu *HEALING* 🫧", None),
+            (11.5, 5, 1.04, 1.00, None, None),
+        ],
+        "cta": ["Tag dia sekarang 👇", "atau tekan link produk kat bawah"],
+    },
+    "v10": {
+        "title": "Green flag tank",
+        "hook": ["Green flag tank ikan", "yang *KITA SUKA* 🟢"],
+        "shots": [
+            (9.5, 5, 1.00, 1.08, None, None),
+            (6.2, 3, 1.00, 1.10, "kabinet *TUTUP KEMAS*", "🟢 GREEN FLAG"),
+            (42.6, 3, 1.04, 1.10, "paip *TERSOROK*", "🟢 GREEN FLAG"),
+            (28.5, 3, 1.10, 1.00, "lampu *TERANG*", "🟢 GREEN FLAG"),
+            (3.4, 3, 1.04, 1.12, "design putih *CLEAN*", "🟢 GREEN FLAG"),
+            (56.5, 5, 1.00, 1.08, None, None),
+        ],
+        "cta": ["Semua green flag 🟢", "Tekan link produk kat bawah"],
     },
 }
 
