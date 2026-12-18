@@ -4,3 +4,7 @@ jeep-earbuds/boards/storyboard.png
 node_modules/
 jeep-earbuds/renders/work-*/
 jeep-earbuds/renders/.*hf-transaction*/
+aquarium-tank/assets/footage.mp4
+aquarium-tank/.hyperframes/
+aquarium-tank/renders/work-*/
+aquarium-tank/renders/.*hf-transaction*/
