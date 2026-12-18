@@ -284,7 +284,7 @@ def build(vid, spec):
         font-weight: 900; font-size: 70px; line-height: 1.1; color: #fff; letter-spacing: -.5px;
         -webkit-text-stroke: 2.5px rgba(0,0,0,.9); paint-order: stroke fill;
         text-shadow: 0 5px 0 rgba(0,0,0,.6), 0 0 24px rgba(0,0,0,.45); }}
-      .cap .w {{ display: inline-block; }}
+      .cap .w {{ display: inline-block; margin: 0 .13em; }}
       .chip {{ position: absolute; left: 56px; top: 470px; z-index: 11; padding: 14px 26px; border-radius: 18px;
         background: {YELLOW}; color: #111; font-weight: 900; font-size: 40px; letter-spacing: .5px;
         box-shadow: 0 10px 30px rgba(0,0,0,.35), 6px 6px 0 #111; }}

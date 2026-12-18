@@ -8,3 +8,4 @@ aquarium-tank/assets/footage.mp4
 aquarium-tank/.hyperframes/
 aquarium-tank/renders/work-*/
 aquarium-tank/renders/.*hf-transaction*/
+__pycache__/
